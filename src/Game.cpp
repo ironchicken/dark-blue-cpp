@@ -1,6 +1,9 @@
 #include "Game.hpp"
+#include "Configuration.hpp"
 
-DarkBlue::Game::Game() : window(sf::Window(sf::VideoMode(800, 600), "Dark Blue")) { }
+DarkBlue::Game::Game(const Configuration& config)
+    : window(sf::Window(sf::VideoMode(config.width, config.height), config.title))
+{ }
 
 DarkBlue::Game::~Game() { }
 

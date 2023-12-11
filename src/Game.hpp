@@ -2,12 +2,13 @@
 #define GAME_H
 
 #include <SFML/Window.hpp>
+#include "Configuration.hpp"
 
 namespace DarkBlue {
 
     class Game {
     public:
-        Game();
+        explicit Game(const Configuration& config);
         ~Game();
         void run();
 
