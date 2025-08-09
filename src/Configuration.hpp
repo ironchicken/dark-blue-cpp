@@ -6,12 +6,12 @@
 
 namespace DarkBlue {
 
-    struct Configuration {
-        std::string title = "Dark Blue";
-        sf::Vector2u size { 800, 600 };
-    };
+struct Configuration {
+    std::string title = "Dark Blue";
+    sf::Vector2u size{800, 600};
+};
 
-    const Configuration CONFIG{};
-}
+const Configuration CONFIG{};
+} // namespace DarkBlue
 
 #endif

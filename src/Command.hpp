@@ -8,37 +8,37 @@
 
 namespace DarkBlue {
 
-    class Command {
-    public:
-        Command() { };
-        virtual ~Command() { };
-        virtual void execute(std::unique_ptr<GameEntity>& entity) = 0;
-    };
+class Command {
+public:
+    Command() { };
+    virtual ~Command() { };
+    virtual void execute(std::unique_ptr<GameEntity>& entity) = 0;
+};
 
-    class QuitCommand : public Command {
-    public:
-        QuitCommand(sf::RenderWindow& w) : window(w) { };
-        void execute(std::unique_ptr<GameEntity>& entity) override;
+class QuitCommand : public Command {
+public:
+    QuitCommand(sf::RenderWindow& w) : window(w) { };
+    void execute(std::unique_ptr<GameEntity>& entity) override;
 
-    private:
-        sf::RenderWindow& window;
-    };
+private:
+    sf::RenderWindow& window;
+};
 
-    class MoveCommand : public Command {
-    public:
-        MoveCommand(sf::Vector2f v) : velocity(v) { };
-        void execute(std::unique_ptr<GameEntity>& entity) override;
+class MoveCommand : public Command {
+public:
+    MoveCommand(sf::Vector2f v) : velocity(v) { };
+    void execute(std::unique_ptr<GameEntity>& entity) override;
 
-    private:
-        sf::Vector2f velocity;
-    };
+private:
+    sf::Vector2f velocity;
+};
 
-    class JumpCommand : public Command {
-    public:
-        JumpCommand() { };
-        void execute(std::unique_ptr<GameEntity>& entity) override;
-    };
+class JumpCommand : public Command {
+public:
+    JumpCommand() { };
+    void execute(std::unique_ptr<GameEntity>& entity) override;
+};
 
-}
+} // namespace DarkBlue
 
 #endif

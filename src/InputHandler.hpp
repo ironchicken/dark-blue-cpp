@@ -8,19 +8,20 @@
 
 namespace DarkBlue {
 
-    class InputHandler {
-    public:
-        InputHandler(sf::RenderWindow& window);
-        virtual ~InputHandler() { };
-        std::shared_ptr<Command> handleInput(const sf::Event::KeyPressed* keyPressed);
+class InputHandler {
+public:
+    InputHandler(sf::RenderWindow& window);
+    virtual ~InputHandler() { };
+    std::shared_ptr<Command>
+    handleInput(const sf::Event::KeyPressed* keyPressed);
 
-    private:
-        std::shared_ptr<QuitCommand> quit;
-        std::shared_ptr<JumpCommand> jumpUp;
-        std::shared_ptr<MoveCommand> moveLeft;
-        std::shared_ptr<MoveCommand> moveRight;
-    };
+private:
+    std::shared_ptr<QuitCommand> quit;
+    std::shared_ptr<JumpCommand> jumpUp;
+    std::shared_ptr<MoveCommand> moveLeft;
+    std::shared_ptr<MoveCommand> moveRight;
+};
 
-}
+} // namespace DarkBlue
 
 #endif

@@ -4,8 +4,7 @@
 
 DarkBlue::Game::Game(const Configuration& config)
     : window(sf::RenderWindow(sf::VideoMode(config.size), config.title)),
-      inputHandler(window)
-{ }
+      inputHandler(window) { }
 
 DarkBlue::Game::~Game() { }
 
@@ -26,8 +25,10 @@ void DarkBlue::Game::processInput() {
     while (const std::optional event = window.pollEvent()) {
         if (event->is<sf::Event::Closed>()) {
             window.close();
-        } else if (const auto* keyPressed = event->getIf<sf::Event::KeyPressed>()) {
-            if (const auto* keyPressed = event->getIf<sf::Event::KeyPressed>()) {
+        } else if (const auto* keyPressed =
+                       event->getIf<sf::Event::KeyPressed>()) {
+            if (const auto* keyPressed =
+                    event->getIf<sf::Event::KeyPressed>()) {
                 auto command = inputHandler.handleInput(keyPressed);
                 if (command != nullptr) {
                     // command->execute();
