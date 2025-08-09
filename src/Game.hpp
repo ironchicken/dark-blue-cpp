@@ -19,10 +19,6 @@ namespace DarkBlue {
         void render(sf::Time elapsed);
 
         sf::RenderWindow window;
-        const int frameRate { 60 };
-        const sf::Time targetDelayMS = sf::milliseconds(1000 / frameRate);
-
-        sf::Event event;
         sf::Clock clock;
 
         InputHandler inputHandler;

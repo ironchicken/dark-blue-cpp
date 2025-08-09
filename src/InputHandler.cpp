@@ -1,4 +1,5 @@
 #include "Command.hpp"
+#include "SFML/Window/Keyboard.hpp"
 #include "InputHandler.hpp"
 
 DarkBlue::InputHandler::InputHandler(sf::RenderWindow& window) {
@@ -8,15 +9,15 @@ DarkBlue::InputHandler::InputHandler(sf::RenderWindow& window) {
     moveRight = std::make_shared<DarkBlue::MoveCommand>(sf::Vector2f{140.0, 0.0});
 }
 
-std::shared_ptr<DarkBlue::Command> DarkBlue::InputHandler::handleInput(const sf::Event& event) {
-    switch (event.key.code) {
-    case sf::Keyboard::Q:
+std::shared_ptr<DarkBlue::Command> DarkBlue::InputHandler::handleInput(const sf::Event::KeyPressed* keyPressed) {
+    switch (keyPressed->scancode) {
+    case sf::Keyboard::Scancode::Q:
         return quit;
-    case sf::Keyboard::W:
+    case sf::Keyboard::Scancode::W:
         return jumpUp;
-    case sf::Keyboard::A:
+    case sf::Keyboard::Scancode::A:
         return moveLeft;
-    case sf::Keyboard::D:
+    case sf::Keyboard::Scancode::D:
         return moveRight;
     default:
         return nullptr;

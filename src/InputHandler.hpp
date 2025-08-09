@@ -12,7 +12,7 @@ namespace DarkBlue {
     public:
         InputHandler(sf::RenderWindow& window);
         virtual ~InputHandler() { };
-        std::shared_ptr<Command> handleInput(const sf::Event& event);
+        std::shared_ptr<Command> handleInput(const sf::Event::KeyPressed* keyPressed);
 
     private:
         std::shared_ptr<QuitCommand> quit;
