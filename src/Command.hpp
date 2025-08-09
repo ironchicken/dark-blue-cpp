@@ -12,12 +12,14 @@ class Command {
 public:
     Command() { };
     virtual ~Command() { };
+    virtual void execute() = 0;
     virtual void execute(std::unique_ptr<GameEntity>& entity) = 0;
 };
 
 class QuitCommand : public Command {
 public:
     QuitCommand(sf::RenderWindow& w) : window(w) { };
+    void execute() override;
     void execute(std::unique_ptr<GameEntity>& entity) override;
 
 private:
@@ -27,6 +29,7 @@ private:
 class MoveCommand : public Command {
 public:
     MoveCommand(sf::Vector2f v) : velocity(v) { };
+    void execute() override;
     void execute(std::unique_ptr<GameEntity>& entity) override;
 
 private:
@@ -36,6 +39,7 @@ private:
 class JumpCommand : public Command {
 public:
     JumpCommand() { };
+    void execute() override;
     void execute(std::unique_ptr<GameEntity>& entity) override;
 };
 

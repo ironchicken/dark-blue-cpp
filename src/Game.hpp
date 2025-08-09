@@ -3,6 +3,7 @@
 
 #include "Configuration.hpp"
 #include "InputHandler.hpp"
+#include "Command.hpp"
 #include <SFML/Window.hpp>
 
 namespace DarkBlue {
@@ -22,6 +23,7 @@ private:
     sf::Clock clock;
 
     InputHandler inputHandler;
+    QuitCommand quitCmd;
 };
 
 } // namespace DarkBlue
